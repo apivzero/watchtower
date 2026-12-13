@@ -5,6 +5,7 @@ import (
 	dockerContainer "github.com/docker/docker/api/types/container"
 	"github.com/docker/docker/api/types/network"
 	"github.com/docker/go-connections/nat"
+	dockerspec "github.com/moby/docker-image-spec/specs-go/v1"
 )
 
 type MockContainerUpdate func(*types.ContainerJSON, *types.ImageInspect)
@@ -23,7 +24,7 @@ func MockContainer(updates ...MockContainerUpdate) *Container {
 	}
 	image := types.ImageInspect{
 		ID:     "image_id",
-		Config: &dockerContainer.Config{},
+		Config: &dockerspec.DockerOCIImageConfig{},
 	}
 
 	for _, update := range updates {
